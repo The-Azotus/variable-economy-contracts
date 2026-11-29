@@ -123,9 +123,9 @@ configurations {
 
 dependencies {
     compileOnly 'variableeconomy:core:0.6.3'
-    compileOnly 'variableeconomy:contracts:0.6.2'
+    compileOnly 'variableeconomy:contracts:0.6.3'
     localRuntime 'variableeconomy:core:0.6.3'
-    localRuntime 'variableeconomy:contracts:0.6.2'
+    localRuntime 'variableeconomy:contracts:0.6.3'
 }
 ```
 
@@ -156,6 +156,8 @@ Core's add-on guide has a worked example set up this way.
 ## Changelog
 
 The API changes that concern contracts. Core's and the market's are in their own add-on guides.
+
+- **0.6.3 (unreleased):** requires core 0.6.3 or a later 0.6.x, and with the market, market 0.7.0 or a later 0.7.x. Nothing in the API changed.
 
 - **0.6.2 (2026-11-23):** requires core 0.6.3 or a later 0.6.x, and with the market, market 0.6.2 or later. Nothing in the API changed.
 

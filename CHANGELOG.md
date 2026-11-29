@@ -2,6 +2,12 @@
 
 What changed in each release of the contracts add-on, for players and server admins. Mod and add-on authors: the API's changes are in the [add-on guide's changelog](docs/api.md#changelog). Core's changes, and the whole of each Variable Economy release, are in [core's changelog](https://github.com/The-Azotus/variable-economy-core/blob/main/CHANGELOG.md).
 
+## 0.6.3 (unreleased)
+
+**Install with core 0.6.3 or a later 0.6.x, and with the market, market 0.7.0 or a later 0.7.x.** Contracts 0.6.2 doesn't start with market 0.7.0, so update both together. The network protocol is unchanged.
+
+- **Works with market 0.7.0** and its choice of pricing for each item. Payouts are still capped just below the least buying the items from the market could cost, now worked out by each item's pricing and held within its `min_price` and `max_price`. An item priced by a formula that gives no lowest price, and has no `min_price`, counts as costing nothing, so the board offers no contracts for it while `clamp_to_market` is on; the market's `/market admin diagnose` lists such items.
+
 ## 0.6.2 (2026-11-23)
 
 **Install with core 0.6.3 or a later 0.6.x, and with the market, market 0.6.2 or later.** The network protocol is unchanged.
