@@ -157,7 +157,7 @@ Core's add-on guide has a worked example set up this way.
 
 The API changes that concern contracts. Core's and the market's are in their own add-on guides.
 
-- **0.6.3 (unreleased):** requires core 0.6.3 or a later 0.6.x, and with the market, market 0.7.0 or a later 0.7.x. Nothing in the API changed.
+- **0.6.3 (2026-12-01):** requires core 0.6.3 or a later 0.6.x, and with the market, market 0.7.0 or a later 0.7.x. Nothing in the API changed.
 
 - **0.6.2 (2026-11-23):** requires core 0.6.3 or a later 0.6.x, and with the market, market 0.6.2 or later. Nothing in the API changed.
 
