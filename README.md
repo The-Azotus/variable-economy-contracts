@@ -174,19 +174,18 @@ Contracts' Java API is its events, in `variableeconomy.contracts.api.event`. Mon
 
 ### Depending on contracts
 
-The released jars are on CurseForge (contracts is project 1818118, core 1818087) and can be used through [CurseMaven](https://www.cursemaven.com/):
+Build against core and contracts from source: clone [core](https://github.com/The-Azotus/variable-economy-core) and this repository, check out the releases you target (such as core's `v0.6.3` and contracts's `v0.6.3`) and run `gradlew publishToMavenLocal` in each, core first. That publishes `variableeconomy:core:<version>` and `variableeconomy:contracts:<version>` to your local Maven, with their sources and javadoc:
 
 ```groovy
 repositories {
-    exclusiveContent {
-        forRepository { maven { url = 'https://cursemaven.com' } }
-        filter { includeGroup 'curse.maven' }
+    mavenLocal {
+        content { includeGroup 'variableeconomy' }
     }
 }
 
 dependencies {
-    compileOnly 'curse.maven:variable-economy-1818087:<core file id>'
-    compileOnly 'curse.maven:variable-economy-contracts-1818118:<contracts file id>'
+    compileOnly 'variableeconomy:core:0.6.3'
+    compileOnly 'variableeconomy:contracts:0.6.3'
 }
 ```
 
@@ -242,10 +241,7 @@ The [add-on guide](docs/api.md) covers each event in full.
 
 Run `gradlew build` with Java 21. Gradle's toolchain finds an installed JDK or downloads one, and the Gradle wrapper is in the repository. The build compiles the mod, checks the module boundary (see [docs/architecture.md](docs/architecture.md)), and puts the jar, a sources jar and a javadoc jar in `build/libs/`.
 
-Contracts builds against core, and compiles against the market's API (it never loads the market in its own tests or runs). `gradle.properties` says which versions and where they come from:
-
-- `core_source=curseforge` and `market_source=curseforge` (the defaults) use the released jars that the `core_curseforge_*` and `market_curseforge_*` properties name, through CurseMaven.
-- `core_source=local` and `market_source=local` use `variableeconomy:core:<core_version>` and `variableeconomy:market:<market_version>` from your local Maven instead: clone [variable-economy-core](https://github.com/The-Azotus/variable-economy-core) and [variable-economy-market](https://github.com/The-Azotus/variable-economy-market) and run `gradlew publishToMavenLocal` in each, core first. `-Pcore_source=local` and `-Pmarket_source=local` set them for one build.
+Contracts builds against core, and compiles against the market's API (it never loads the market in its own tests or runs). It takes `variableeconomy:core:<core_version>` and `variableeconomy:market:<market_version>` (both versions are in `gradle.properties`) from your local Maven. Publish them first: clone [variable-economy-core](https://github.com/The-Azotus/variable-economy-core) and [variable-economy-market](https://github.com/The-Azotus/variable-economy-market), check out those versions' tags (such as `v0.6.3` and `v0.7.0`), and run `gradlew publishToMavenLocal` in each, core first. Until you do, the build stops and says so.
 
 Then:
 

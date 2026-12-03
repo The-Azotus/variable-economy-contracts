@@ -104,7 +104,7 @@ public final class ContractListeners {
 
 You only need to build against contracts to listen for its events; definitions need no dependency at all. Core's add-on guide covers the general setup: the Gradle configurations, `neoforge.mods.toml` and keeping a dependency optional. What's particular to contracts:
 
-**Where the jars come from.** The mods are distributed on CurseForge, and you can depend on the released jars through [CurseMaven](https://www.cursemaven.com/), with the repository block from core's guide. Contracts is CurseForge project **1818118**; contracts 0.6.2 is `curse.maven:variable-economy-contracts-1818118:9777959`, and core 0.6.3 is `curse.maven:variable-economy-1818087:9777943`. Use those in place of the `variableeconomy:` coordinates below. CurseMaven serves only the mod jars, without sources or javadoc. For the sources and javadoc, build against them from source: clone this repository, check out the release you target (tags start with `v`, such as `v0.6.1`), and run `gradlew publishToMavenLocal`. That publishes `variableeconomy:contracts:<version>` (the version without the `v`), with a sources jar and a javadoc jar covering `variableeconomy.contracts.api.event`. Publish core the same way from [its repository](https://github.com/The-Azotus/variable-economy-core): contracts' POM names no dependencies, so declare core yourself.
+**Where the jars come from.** Build against contracts from source: clone this repository, check out the release you target (tags start with `v`, such as `v0.6.3`), and run `gradlew publishToMavenLocal`. That publishes `variableeconomy:contracts:<version>` (the version without the `v`), with a sources jar and a javadoc jar covering `variableeconomy.contracts.api.event`. Publish core the same way from [its repository](https://github.com/The-Azotus/variable-economy-core): contracts' POM names no dependencies, so declare core yourself.
 
 **Gradle** (`build.gradle`), with core and contracts from your local Maven:
 
@@ -156,6 +156,8 @@ Core's add-on guide has a worked example set up this way.
 ## Changelog
 
 The API changes that concern contracts. Core's and the market's are in their own add-on guides.
+
+- **Unreleased:** the guide no longer offers the jars through CurseMaven: build against contracts from source, as [Depending on contracts](#depending-on-contracts) describes. Nothing in the API changed.
 
 - **0.6.3 (2026-12-01):** requires core 0.6.3 or a later 0.6.x, and with the market, market 0.7.0 or a later 0.7.x. Nothing in the API changed.
 
